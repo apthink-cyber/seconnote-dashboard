@@ -200,6 +200,21 @@
     font-size: 12px;
     color: var(--quiet);
   }
+  .ch-link.web {
+    grid-column: 1 / -1;
+    background: var(--key);
+    color: var(--on-key);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ch-link.web .handle {
+    color: inherit;
+    opacity: .72;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
   .filters {
     display: flex;
     gap: 6px;
@@ -625,14 +640,15 @@
   </div>
 
   <div class="card">
-    <h2 class="card-title">4채널 바로가기 <span class="sub">세컨노트 @seconnote 전환 완료</span></h2>
+    <h2 class="card-title">4채널 + 웹 바로가기 <span class="sub">세컨노트 @seconnote 전환 완료</span></h2>
     <div class="ch-grid">
       <a class="ch-link" href="https://www.instagram.com/seconnote/"><span class="name">인스타그램</span><span class="handle">@seconnote ↗</span></a>
       <a class="ch-link" href="https://www.threads.com/@seconnote"><span class="name">Threads</span><span class="handle">@seconnote ↗</span></a>
       <a class="ch-link" href="https://www.youtube.com/@seconnote"><span class="name">유튜브</span><span class="handle">세컨노트 ↗</span></a>
       <a class="ch-link" href="https://www.tiktok.com/@seconnote"><span class="name">틱톡</span><span class="handle">@seconnote ↗</span></a>
+      <a class="ch-link web" href="https://apthink-cyber.github.io/seconnote/" target="_blank" rel="noopener"><span class="name">🌐 세컨노트 웹</span><span class="handle">apthink-cyber.github.io/seconnote ↗</span></a>
     </div>
-    <div class="footnote" style="padding:2px 2px 0">4채널 핸들·로고(SN)·소개글 모두 <b>세컨노트(@seconnote)</b>로 전환 완료! 틱톡 닉네임만 2027-01-02 이후 변경 가능(7일 제한).</div>
+    <div class="footnote" style="padding:2px 2px 0">4채널 핸들·로고(SN)·소개글 모두 <b>세컨노트(@seconnote)</b>로 전환 완료! 틱톡 닉네임만 2027-01-02 이후 변경 가능(7일 제한). <b>🌐 세컨노트 웹</b> 버튼은 홈페이지(apthink-cyber.github.io/seconnote/)로 바로 연결됩니다.</div>
   </div>
 
   <div class="card">
