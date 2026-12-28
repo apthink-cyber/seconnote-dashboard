@@ -611,6 +611,80 @@
     line-height: 1.5;
     padding: 0 4px;
   }
+
+  /* 일자별 발행 현황 (요약표 · 날짜칩 · 날짜 소제목 · 보류 메타) */
+  .date-summary { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .date-summary th {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--quiet);
+    padding: 2px 1px 6px;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: -0.04em;
+  }
+  .date-summary td {
+    height: 46px;
+    padding: 0 1px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    vertical-align: middle;
+    white-space: nowrap;
+    border-top: 1px solid var(--fill);
+    color: var(--text);
+  }
+  .date-summary th:first-child, .date-summary td:first-child { text-align: left; padding-left: 8px; }
+  .date-summary th:last-child, .date-summary td:last-child { padding-right: 8px; }
+  .date-summary .ds-den { font-size: 10px; font-weight: 500; color: var(--quiet); margin-left: 1px; }
+  .date-summary .done b, .date-summary .done .ds-den { color: var(--green); }
+  .date-summary .zero b { color: var(--faint); }
+  .ds-row { cursor: pointer; }
+  .ds-row td { transition: background 120ms ease-out; }
+  .ds-row:active td { background: var(--muted-bg); }
+  .ds-row.active td { background: var(--fill); }
+  .ds-row.active td:first-child { border-radius: 10px 0 0 10px; }
+  .ds-row.active td:last-child { border-radius: 0 10px 10px 0; }
+  .ds-row.active td b { font-weight: 800; }
+  .ds-date-in { display: flex; flex-direction: column; line-height: 1.25; }
+  .ds-day { font-size: 11.5px; font-weight: 700; letter-spacing: -0.02em; }
+  .ds-dow { font-size: 10px; font-weight: 500; color: var(--quiet); }
+  @media (min-width: 520px) {
+    .date-summary th { font-size: 11.5px; letter-spacing: -0.01em; }
+    .date-summary td { font-size: 13px; }
+    .ds-date-in { flex-direction: row; align-items: baseline; gap: 4px; }
+    .ds-day { font-size: 12.5px; }
+    .ds-dow { font-size: 11px; }
+  }
+  .date-summary-note { font-size: 11.5px; line-height: 1.45; color: var(--quiet); padding: 0 2px; }
+  .date-filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; min-width: 0; }
+  .date-chip { font-size: 12.5px; padding: 0 12px; }
+  .date-divider { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 2px 0; }
+  .date-divider:first-child { padding-top: 2px; }
+  .date-divider .dd-date { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+  .date-divider .dd-sub { font-size: 11.5px; color: var(--quiet); white-space: nowrap; }
+  .date-meta {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--amber-bg);
+    color: var(--amber);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .date-meta .meta-badge {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.6;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--amber);
+    color: var(--card);
+  }
+  .empty-note { padding: 16px 12px; border-radius: 12px; background: var(--fill); color: var(--quiet); font-size: 13px; text-align: center; }
 </style>
 </head>
 <body>
@@ -623,19 +697,19 @@
   <div class="hero">
     <div class="hero-top">
       <div>
-        <div class="hero-label">오늘 발행 완료 (목표 6개 × 5채널: 인스타 피드·릴스·Threads·유튜브·틱톡)</div>
-        <div class="hero-num"><b id="liveCount">0</b><span>/ <b id="totalSlots">30</b>건</span></div>
+        <div class="hero-label" id="heroLabel">2026-12-28 (월) 발행 완료 (목표 6개 × 5채널)</div>
+        <div class="hero-num"><b id="liveCount">5</b><span id="totalSlotsWrap">/ <b id="totalSlots">30</b>건</span></div>
       </div>
       <div class="hero-note">
         매일 08:30 · 11:30 · 14:30<br>17:30 · 20:00 · 22:30
       </div>
     </div>
-    <div class="bar-track"><div class="bar-fill" id="progressBar" style="width:0%"></div></div>
+    <div class="bar-track"><div class="bar-fill" id="progressBar" style="width:17%"></div></div>
     <div class="hero-stats">
-      <div class="stat"><div class="k">인스타</div><div class="v" id="stIg">0/6</div></div>
-      <div class="stat"><div class="k">Threads</div><div class="v" id="stTh">0/6</div></div>
-      <div class="stat"><div class="k">유튜브</div><div class="v" id="stYt">0/6</div></div>
-      <div class="stat"><div class="k">틱톡</div><div class="v" id="stTt">0/6</div></div>
+      <div class="stat"><div class="k">인스타</div><div class="v" id="stIg">1/6</div></div>
+      <div class="stat"><div class="k">Threads</div><div class="v" id="stTh">1/6</div></div>
+      <div class="stat"><div class="k">유튜브</div><div class="v" id="stYt">1/6</div></div>
+      <div class="stat"><div class="k">틱톡</div><div class="v" id="stTt">1/6</div></div>
     </div>
   </div>
 
@@ -651,18 +725,55 @@
     <div class="footnote" style="padding:2px 2px 0">4채널 핸들·로고(SN)·소개글 모두 <b>세컨노트(@seconnote)</b>로 전환 완료! 틱톡 닉네임만 2027-01-02 이후 변경 가능(7일 제한). <b>🌐 세컨노트 웹</b> 버튼은 홈페이지(apthink-cyber.github.io/seconnote/)로 바로 연결됩니다.</div>
   </div>
 
-  <div class="card">
+  <div class="card" id="statusCard">
     <h2 class="card-title">
-      <span>2026-12-28 발행 현황</span>
+      <span id="statusTitle">2026-12-28 (월) 발행 현황</span>
       <span class="sub" id="checkedSummary">확인 0 / 6</span>
     </h2>
+
+    <div class="date-summary-wrap">
+      <table class="date-summary" id="dateSummary" aria-label="일자별 발행 현황 요약표">
+        <colgroup>
+          <col style="width:24%">
+          <col style="width:10%">
+          <col style="width:10%">
+          <col style="width:13.5%">
+          <col style="width:11.5%">
+          <col style="width:11%">
+          <col style="width:20%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">날짜</th>
+            <th scope="col">피드</th>
+            <th scope="col">릴스</th>
+            <th scope="col">Threads</th>
+            <th scope="col">유튜브</th>
+            <th scope="col">틱톡</th>
+            <th scope="col">합계</th>
+          </tr>
+        </thead>
+        <tbody id="dateSummaryBody">
+          <tr class="ds-row active" data-date="2026-12-28" tabindex="0" role="button" aria-pressed="true"><td class="ds-date"><span class="ds-date-in"><span class="ds-day">2026-12-28</span><span class="ds-dow">(월)</span></span></td><td class="ds-cell"><b>1</b><span class="ds-den">/6</span></td><td class="ds-cell"><b>1</b><span class="ds-den">/6</span></td><td class="ds-cell"><b>1</b><span class="ds-den">/6</span></td><td class="ds-cell"><b>1</b><span class="ds-den">/6</span></td><td class="ds-cell"><b>1</b><span class="ds-den">/6</span></td><td class="ds-total"><b>5</b><span class="ds-den">/30</span></td></tr>
+          <tr class="ds-row" data-date="2026-12-27" tabindex="0" role="button" aria-pressed="false"><td class="ds-date"><span class="ds-date-in"><span class="ds-day">2026-12-27</span><span class="ds-dow">(일)</span></span></td><td class="ds-cell done"><b>5</b><span class="ds-den">/5</span></td><td class="ds-cell done"><b>5</b><span class="ds-den">/5</span></td><td class="ds-cell done"><b>5</b><span class="ds-den">/5</span></td><td class="ds-cell done"><b>5</b><span class="ds-den">/5</span></td><td class="ds-cell done"><b>5</b><span class="ds-den">/5</span></td><td class="ds-total done"><b>25</b><span class="ds-den">/25</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="date-summary-note">첫 실발행 2026-12-27부터 누적 기록 · 날짜 행이나 아래 날짜 칩을 눌러 일자별로 확인할 수 있습니다.</div>
+
+    <div class="date-filters" id="dateFilters" role="group" aria-label="날짜 선택">
+      <button type="button" class="chip date-chip" data-date="2026-12-28" aria-pressed="true">2026-12-28 (월)</button>
+      <button type="button" class="chip date-chip" data-date="2026-12-27" aria-pressed="false">2026-12-27 (일)</button>
+      <button type="button" class="chip date-chip" data-date="all" aria-pressed="false">전체 보기</button>
+    </div>
+
     <div class="filters" role="tablist" aria-label="타겟 필터">
       <button class="chip" data-filter="all" aria-pressed="true">전체</button>
       <button class="chip" data-filter="fan" aria-pressed="false">팬 집객</button>
       <button class="chip" data-filter="fighter" aria-pressed="false">파이터</button>
     </div>
     <div class="post-list" id="postList">
-      <div class="post" data-axis="fan" data-id="2026-12-28-1">
+      <div class="post" data-axis="fan" data-date="2026-12-28" data-id="2026-12-28-1">
         <div class="post-head">
           <div>
             <div class="post-title">슬롯 1 · 08:30 · [팬 집객] 성낙찬, 94:6 언더독 뒤집고 1R 3:24 TKO승 — 미얀마 3MA 14 밴텀급 메인</div>
@@ -678,7 +789,7 @@
           <a class="pill live" href="https://www.tiktok.com/@seconnote/video/7724153953738312967"><span>틱톡</span><span class="state">열기 ↗</span></a>
         </div>
       </div>
-      <div class="post" data-axis="fan" data-id="2026-12-28-2">
+      <div class="post" data-axis="fan" data-date="2026-12-28" data-id="2026-12-28-2">
         <div class="post-head">
           <div>
             <div class="post-title">슬롯 2 · 11:30 · [팬 집객] '독사' 장익환, 링챔피언십 08 2년 만의 복귀 D-19 — vs Avliyohon Hamidov</div>
@@ -694,7 +805,7 @@
           <div class="pill pending"><span>틱톡</span><span class="state">대기</span></div>
         </div>
       </div>
-      <div class="post" data-axis="fan" data-id="2026-12-28-3">
+      <div class="post" data-axis="fan" data-date="2026-12-28" data-id="2026-12-28-3">
         <div class="post-head">
           <div>
             <div class="post-title">슬롯 3 · 14:30 · [팬 집객] 로드FC 김태인 "UFC 톱15와 대결 희망" & 크리스토퍼 바넷전 무산</div>
@@ -710,7 +821,7 @@
           <div class="pill pending"><span>틱톡</span><span class="state">대기</span></div>
         </div>
       </div>
-      <div class="post" data-axis="fighter" data-id="2026-12-28-4">
+      <div class="post" data-axis="fighter" data-date="2026-12-28" data-id="2026-12-28-4">
         <div class="post-head">
           <div>
             <div class="post-title">슬롯 4 · 17:30 · [파이터] 옥래윤 "ONE 계약 남아 있다" — 블랙컴뱃 출전 질문에 직접 답변</div>
@@ -726,7 +837,7 @@
           <div class="pill pending"><span>틱톡</span><span class="state">대기</span></div>
         </div>
       </div>
-      <div class="post" data-axis="fan" data-id="2026-12-28-5">
+      <div class="post" data-axis="fan" data-date="2026-12-28" data-id="2026-12-28-5">
         <div class="post-head">
           <div>
             <div class="post-title">슬롯 5 · 20:00 · [팬 집객] 박준용, UFC 미들급 4위 앨런·8위 헤르난데스 대결 희망 (대안: 로드FC KMMA 챔피언 고유나 영입)</div>
@@ -742,7 +853,7 @@
           <div class="pill pending"><span>틱톡</span><span class="state">대기</span></div>
         </div>
       </div>
-      <div class="post" data-axis="fan" data-id="2026-12-28-6">
+      <div class="post" data-axis="fan" data-date="2026-12-28" data-id="2026-12-28-6">
         <div class="post-head">
           <div>
             <div class="post-title">슬롯 6 · 22:30 · [팬 집객·토론] 2027 한국인 해외파(고석현·박준용·유주상·옥래윤) 중 누가 가장 먼저 랭킹/타이틀 갈까?</div>
@@ -751,13 +862,99 @@
           <button class="check-btn" role="checkbox" aria-checked="false" aria-label="슬롯 6 확인 완료" data-chk="2026-12-28-6"><span class="check-box"></span></button>
         </div>
         <div class="pills">
-          <div class="pill pending"><span>인스타</span><span class="state">대기</span></div>
+          <div class="pill pending"><span>인스타 피드</span><span class="state">대기</span></div>
+          <div class="pill pending"><span>인스타 릴스</span><span class="state">대기</span></div>
           <div class="pill pending"><span>Threads</span><span class="state">대기</span></div>
           <div class="pill pending"><span>유튜브</span><span class="state">대기</span></div>
           <div class="pill pending"><span>틱톡</span><span class="state">대기</span></div>
         </div>
       </div>
+      <div class="post" data-axis="fan" data-date="2026-12-27" data-id="2026-12-27-0">
+        <div class="post-head">
+          <div>
+            <div class="post-title">초기 발행 · 00:28~01:14 · [팬 집객] ZFN 05 리포트 — 황인수 반전 판정승 &amp; 12월 한국인 해외파</div>
+            <div class="post-meta">2026-12-27 00:28~01:14 발행 · 5/5 완료 · 실측(12/28 08:41~08:50): 유튜브 75회 · Threads 조회 11(12/27 08:55) · 틱톡 0회 · 인스타 피드 12/27 저녁 매거진 커버 교체본</div>
+          </div>
+          <button class="check-btn" role="checkbox" aria-checked="false" aria-label="ZFN 05 리포트 확인 완료" data-chk="2026-12-27-0"><span class="check-box"></span></button>
+        </div>
+        <div class="pills">
+          <a class="pill live" href="https://www.instagram.com/seconnote/p/Dhcqwj_M21H/"><span>인스타 피드</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.instagram.com/reel/DhawQDjBZt6/"><span>인스타 릴스</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.threads.com/@cagenote_kr/post/DharZqykkWA"><span>Threads</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.youtube.com/shorts/KkyO4XQUiTs"><span>유튜브</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.tiktok.com/@cagenote_kr/video/7723638639867022598"><span>틱톡</span><span class="state">열기 ↗</span></a>
+        </div>
+      </div>
+      <div class="post" data-axis="fan" data-date="2026-12-27" data-id="2026-12-27-1">
+        <div class="post-head">
+          <div>
+            <div class="post-title">슬롯 1 · 08:30 · [팬 집객] 고석현 &quot;UFC 재계약 협상&quot; + 2027년 3월 일본 나고야 출전 희망</div>
+            <div class="post-meta">2026-12-27 08:30 발행 · 5/5 완료 · 실측(12/28 08:41): 유튜브 1,118회 · Threads 조회 20 · 틱톡 0회</div>
+          </div>
+          <button class="check-btn" role="checkbox" aria-checked="false" aria-label="슬롯 1 확인 완료" data-chk="2026-12-27-1"><span class="check-box"></span></button>
+        </div>
+        <div class="pills">
+          <a class="pill live" href="https://www.instagram.com/seconnote/p/Dhcq-vgBrj2/"><span>인스타 피드</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.instagram.com/reel/Dhbo24NhYc6/"><span>인스타 릴스</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.threads.com/@cagenote_kr/post/Dhbm61vksAW"><span>Threads</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.youtube.com/shorts/J6HHT_aVsVM"><span>유튜브</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.tiktok.com/@cagenote_kr/video/7723778675879021831"><span>틱톡</span><span class="state">열기 ↗</span></a>
+        </div>
+      </div>
+      <div class="post" data-axis="fan" data-date="2026-12-27" data-id="2026-12-27-2">
+        <div class="post-head">
+          <div>
+            <div class="post-title">슬롯 2 · 11:30 · [팬 집객] 성낙찬(코리안좀비MMA), 미얀마 3MA 14 메인이벤트 예고</div>
+            <div class="post-meta">2026-12-27 11:30 발행 · 5/5 완료 · 실측(12/28 08:41): 유튜브 279회 · Threads 조회 8 · 틱톡 0회</div>
+          </div>
+          <button class="check-btn" role="checkbox" aria-checked="false" aria-label="슬롯 2 확인 완료" data-chk="2026-12-27-2"><span class="check-box"></span></button>
+        </div>
+        <div class="pills">
+          <a class="pill live" href="https://www.instagram.com/seconnote/p/DhcrL9phye9/"><span>인스타 피드</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.instagram.com/reel/Dhb6MIluPVK/"><span>인스타 릴스</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.threads.com/@cagenote_kr/post/Dhb55p6koKM"><span>Threads</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.youtube.com/shorts/emVmQxY85JE"><span>유튜브</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.tiktok.com/@cagenote_kr/video/7723814849339215122"><span>틱톡</span><span class="state">열기 ↗</span></a>
+        </div>
+      </div>
+      <div class="post" data-axis="fan" data-date="2026-12-27" data-id="2026-12-27-3">
+        <div class="post-head">
+          <div>
+            <div class="post-title">슬롯 3 · 14:30 · [팬 집객] 김민규(팀매드 서면 4승 0패), 판크라스 370 데뷔 확정</div>
+            <div class="post-meta">2026-12-27 14:30 발행 · 5/5 완료 · 세컨노트 @seconnote 전환 후 첫 발행 · 실측(12/28 08:41): 유튜브 639회 · Threads 조회 3 · 틱톡 0회</div>
+          </div>
+          <button class="check-btn" role="checkbox" aria-checked="false" aria-label="슬롯 3 확인 완료" data-chk="2026-12-27-3"><span class="check-box"></span></button>
+        </div>
+        <div class="pills">
+          <a class="pill live" href="https://www.instagram.com/seconnote/p/DhcrYCGPQiz/"><span>인스타 피드</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.instagram.com/seconnote/reel/DhcONeTpRW0/"><span>인스타 릴스</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.threads.com/@seconnote/post/DhcN8VgErNK"><span>Threads</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.youtube.com/shorts/5FvtJ3mFQmo"><span>유튜브</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.tiktok.com/@seconnote/video/7723859256893623559"><span>틱톡</span><span class="state">열기 ↗</span></a>
+        </div>
+      </div>
+      <div class="post" data-axis="fan" data-date="2026-12-27" data-id="2026-12-27-4">
+        <div class="post-head">
+          <div>
+            <div class="post-title">슬롯 4 · 17:30 · [팬 집객] 야차짐 선수단 해산 발표 &amp; 전현우 '마스터즈짐' 개관 준비</div>
+            <div class="post-meta">2026-12-27 17:30 발행 · 5/5 완료 · 성낙찬 결과 미확인 대체 주제 · 실측(12/28 08:41): 유튜브 79회 · Threads 조회 17 · 틱톡 0회</div>
+          </div>
+          <button class="check-btn" role="checkbox" aria-checked="false" aria-label="슬롯 4 확인 완료" data-chk="2026-12-27-4"><span class="check-box"></span></button>
+        </div>
+        <div class="pills">
+          <a class="pill live" href="https://www.instagram.com/seconnote/p/DhcroOrhPgH/"><span>인스타 피드</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.instagram.com/seconnote/reel/DhcjMRohsAd/"><span>인스타 릴스</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.threads.com/@seconnote/post/Dhci7ILEgZ6"><span>Threads</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.youtube.com/shorts/8xMmZH8X_B4"><span>유튜브</span><span class="state">열기 ↗</span></a>
+          <a class="pill live" href="https://www.tiktok.com/@seconnote/video/7723906738570808594"><span>틱톡</span><span class="state">열기 ↗</span></a>
+        </div>
+      </div>
+      <div class="date-meta" data-date="2026-12-27" data-axis="fan">
+        <span class="meta-badge">보류·이월</span>
+        <span>슬롯 5 (20:00) 장익환 링챔피언십 08 복귀전 — 12/27 20:16 사용량 한도 소진으로 발행 보류 → 12/28 슬롯 2로 이월 (12/27 발행 합계 25건에서 제외)</span>
+      </div>
     </div>
+    <div class="empty-note" id="emptyNote" style="display:none">선택한 날짜·필터에 해당하는 게시물이 없습니다.</div>
   </div>
 
   <div class="card">
@@ -1378,48 +1575,207 @@
 
 <script>
 const CHECK_SVG = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>`;
+const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+const CHANNELS = [
+  { key: "feed", test: (s) => s.startsWith("인스타 피드") },
+  { key: "reel", test: (s) => s.startsWith("인스타 릴스") },
+  { key: "th", test: (s) => s === "Threads" },
+  { key: "yt", test: (s) => s === "유튜브" },
+  { key: "tt", test: (s) => s === "틱톡" }
+];
 let activeFilter = "all";
+
+function weekdayOf(dateStr) {
+  const p = dateStr.split("-").map(Number);
+  return WEEKDAYS[new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()];
+}
+
+function fmtDate(dateStr) {
+  return dateStr + " (" + weekdayOf(dateStr) + ")";
+}
+
+function getDates() {
+  const set = new Set();
+  document.querySelectorAll(".post[data-date]").forEach((p) => set.add(p.dataset.date));
+  return Array.from(set).sort().reverse();
+}
+
+const DATES = getDates();
+let activeDate = DATES[0] || "all";
 
 function getChecked(id) {
   return localStorage.getItem("chk:" + id) === "1";
 }
 
-function updateStats() {
-  const posts = Array.from(document.querySelectorAll(".post"));
-  const totalSlots = posts.length * 5;
-  let liveAll = 0;
-  let checkedCnt = 0;
-  const counts = { "인스타": 0, "Threads": 0, "유튜브": 0, "틱톡": 0 };
+function pillLabel(pill) {
+  const span = pill.querySelector("span");
+  return span ? span.textContent.trim() : "";
+}
 
+function postChannelState(post) {
+  const st = {};
+  CHANNELS.forEach((c) => { st[c.key] = { live: 0, target: 0 }; });
+  post.querySelectorAll(".pills .pill").forEach((pill) => {
+    const label = pillLabel(pill);
+    const isLive = pill.tagName === "A" && pill.classList.contains("live");
+    const ch = CHANNELS.find((c) => c.test(label));
+    if (!ch) return;
+    st[ch.key].target++;
+    if (isLive) st[ch.key].live++;
+  });
+  return st;
+}
+
+function aggregate(posts) {
+  const agg = { posts: posts.length, igPosts: 0 };
+  CHANNELS.forEach((c) => { agg[c.key] = { live: 0, target: 0 }; });
+  agg.total = { live: 0, target: 0 };
+  for (const post of posts) {
+    const st = postChannelState(post);
+    CHANNELS.forEach((c) => {
+      agg[c.key].live += st[c.key].live;
+      agg[c.key].target += st[c.key].target;
+      agg.total.live += st[c.key].live;
+      agg.total.target += st[c.key].target;
+    });
+    if (st.feed.live > 0 || st.reel.live > 0) agg.igPosts++;
+  }
+  return agg;
+}
+
+function allPosts() {
+  return Array.from(document.querySelectorAll(".post[data-date]"));
+}
+
+function buildSummary() {
+  const tbody = document.getElementById("dateSummaryBody");
+  if (!tbody) return;
+  const posts = allPosts();
+  tbody.innerHTML = DATES.map((date) => {
+    const dposts = posts.filter((p) => p.dataset.date === date);
+    const agg = aggregate(dposts);
+    const cells = CHANNELS.map((c) => {
+      const v = agg[c.key];
+      const cls = v.target > 0 && v.live >= v.target ? "ds-cell done" : (v.live === 0 ? "ds-cell zero" : "ds-cell");
+      return `<td class="${cls}"><b>${v.live}</b><span class="ds-den">/${v.target}</span></td>`;
+    }).join("");
+    const tcls = agg.total.target > 0 && agg.total.live >= agg.total.target ? "ds-total done" : "ds-total";
+    const on = date === activeDate;
+    return `<tr class="ds-row${on ? " active" : ""}" data-date="${date}" tabindex="0" role="button" aria-pressed="${on}">` +
+      `<td class="ds-date"><span class="ds-date-in"><span class="ds-day">${date}</span><span class="ds-dow">(${weekdayOf(date)})</span></span></td>` +
+      cells +
+      `<td class="${tcls}"><b>${agg.total.live}</b><span class="ds-den">/${agg.total.target}</span></td></tr>`;
+  }).join("");
+}
+
+function buildDateChips() {
+  const box = document.getElementById("dateFilters");
+  if (!box) return;
+  const chips = DATES.map((d) =>
+    `<button type="button" class="chip date-chip" data-date="${d}" aria-pressed="${d === activeDate}">${fmtDate(d)}</button>`
+  );
+  chips.push(`<button type="button" class="chip date-chip" data-date="all" aria-pressed="${activeDate === "all"}">전체 보기</button>`);
+  box.innerHTML = chips.join("");
+}
+
+function buildDividers() {
+  document.querySelectorAll(".date-divider").forEach((el) => el.remove());
+  const posts = allPosts();
+  DATES.forEach((date) => {
+    const first = posts.find((p) => p.dataset.date === date);
+    if (!first) return;
+    const div = document.createElement("div");
+    div.className = "date-divider";
+    div.dataset.dividerDate = date;
+    div.innerHTML = `<span class="dd-date">${fmtDate(date)}</span><span class="dd-sub"></span>`;
+    first.parentNode.insertBefore(div, first);
+  });
+}
+
+function setDate(date) {
+  if (date !== "all" && !DATES.includes(date)) return;
+  activeDate = date;
+  document.querySelectorAll("#dateFilters .date-chip").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.date === activeDate));
+  });
+  updateStats();
+}
+
+function updateStats() {
+  const posts = allPosts();
+  const scopePosts = posts.filter((p) => activeDate === "all" || p.dataset.date === activeDate);
+  const agg = aggregate(scopePosts);
+
+  let visibleCount = 0;
+  let checkedInScope = 0;
   for (const el of posts) {
     const id = el.dataset.id;
     const chk = getChecked(id);
-    if (chk) checkedCnt++;
     const btn = el.querySelector(".check-btn");
-    btn.setAttribute("aria-checked", String(chk));
-    btn.querySelector(".check-box").innerHTML = chk ? CHECK_SVG : "";
-    const flags = { "인스타": false, "Threads": false, "유튜브": false, "틱톡": false };
-    el.querySelectorAll("a.pill.live").forEach(a => {
-      liveAll++;
-      const label = a.querySelector("span")?.textContent || "";
-      if (label.startsWith("인스타")) flags["인스타"] = true;
-      else if (label in flags) flags[label] = true;
-    });
-    for (const k in flags) if (flags[k]) counts[k]++;
-    el.style.display = (activeFilter === "all" || el.dataset.axis === activeFilter) ? "" : "none";
+    if (btn) {
+      btn.setAttribute("aria-checked", String(chk));
+      const box = btn.querySelector(".check-box");
+      if (box) box.innerHTML = chk ? CHECK_SVG : "";
+    }
+    const dateOk = activeDate === "all" || el.dataset.date === activeDate;
+    if (dateOk && chk) checkedInScope++;
+    const axisOk = activeFilter === "all" || el.dataset.axis === activeFilter;
+    const show = dateOk && axisOk;
+    el.style.display = show ? "" : "none";
+    if (show) visibleCount++;
   }
 
-  document.getElementById("liveCount").textContent = liveAll;
-  document.getElementById("totalSlots").textContent = totalSlots;
-  document.getElementById("progressBar").style.width = Math.round((liveAll / totalSlots) * 100) + "%";
-  document.getElementById("stIg").textContent = `${counts["인스타"]}/${posts.length}`;
-  document.getElementById("stTh").textContent = `${counts["Threads"]}/${posts.length}`;
-  document.getElementById("stYt").textContent = `${counts["유튜브"]}/${posts.length}`;
-  document.getElementById("stTt").textContent = `${counts["틱톡"]}/${posts.length}`;
-  document.getElementById("checkedSummary").textContent = `확인 ${checkedCnt} / ${posts.length}`;
+  document.querySelectorAll("#dateSummaryBody .ds-row").forEach((row) => {
+    const on = row.dataset.date === activeDate;
+    row.classList.toggle("active", on);
+    row.setAttribute("aria-pressed", String(on));
+  });
+
+  document.querySelectorAll(".date-divider").forEach((div) => {
+    const d = div.dataset.dividerDate;
+    const dposts = posts.filter((p) => p.dataset.date === d);
+    const hasVisible = activeDate === "all" && dposts.some((p) => p.style.display !== "none");
+    div.style.display = hasVisible ? "" : "none";
+    if (hasVisible) {
+      const dagg = aggregate(dposts);
+      const sub = div.querySelector(".dd-sub");
+      if (sub) sub.textContent = `${dposts.length}개 슬롯 · ${dagg.total.live}/${dagg.total.target}건`;
+    }
+  });
+
+  document.querySelectorAll(".date-meta").forEach((meta) => {
+    const dateOk = activeDate === "all" || meta.dataset.date === activeDate;
+    const axisOk = activeFilter === "all" || meta.dataset.axis === activeFilter;
+    meta.style.display = dateOk && axisOk ? "" : "none";
+  });
+
+  const wrap = document.getElementById("totalSlotsWrap");
+  const heroLabel = document.getElementById("heroLabel");
+  const pct = agg.total.target ? Math.round((agg.total.live / agg.total.target) * 100) : 0;
+  document.getElementById("liveCount").textContent = agg.total.live;
+  document.getElementById("progressBar").style.width = pct + "%";
+  if (activeDate === "all") {
+    heroLabel.textContent = `전체 누적 발행 완료 (${DATES.length}일 · ${scopePosts.length}개 슬롯)`;
+    wrap.textContent = "건";
+  } else {
+    heroLabel.textContent = `${fmtDate(activeDate)} 발행 완료 (목표 ${scopePosts.length}개 × 5채널)`;
+    wrap.innerHTML = `/ <b id="totalSlots">${agg.total.target}</b>건`;
+  }
+
+  const n = scopePosts.length;
+  document.getElementById("stIg").textContent = `${agg.igPosts}/${n}`;
+  document.getElementById("stTh").textContent = `${agg.th.live}/${n}`;
+  document.getElementById("stYt").textContent = `${agg.yt.live}/${n}`;
+  document.getElementById("stTt").textContent = `${agg.tt.live}/${n}`;
+
+  document.getElementById("statusTitle").textContent =
+    activeDate === "all" ? "전체 발행 현황" : `${fmtDate(activeDate)} 발행 현황`;
+  document.getElementById("checkedSummary").textContent = `확인 ${checkedInScope} / ${scopePosts.length}`;
+  const empty = document.getElementById("emptyNote");
+  if (empty) empty.style.display = visibleCount === 0 ? "" : "none";
 }
 
-document.querySelectorAll(".check-btn").forEach(btn => {
+document.querySelectorAll(".check-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     const id = btn.dataset.chk;
     localStorage.setItem("chk:" + id, getChecked(id) ? "0" : "1");
@@ -1427,13 +1783,39 @@ document.querySelectorAll(".check-btn").forEach(btn => {
   });
 });
 
-document.querySelectorAll(".chip[data-filter]").forEach(btn => {
+document.querySelectorAll(".chip[data-filter]").forEach((btn) => {
   btn.addEventListener("click", () => {
     activeFilter = btn.dataset.filter;
-    document.querySelectorAll(".chip[data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    document.querySelectorAll(".chip[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
     updateStats();
   });
 });
+
+const dateFiltersEl = document.getElementById("dateFilters");
+if (dateFiltersEl) {
+  dateFiltersEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".date-chip");
+    if (!btn) return;
+    setDate(btn.dataset.date);
+  });
+}
+
+const summaryBody = document.getElementById("dateSummaryBody");
+if (summaryBody) {
+  summaryBody.addEventListener("click", (e) => {
+    const row = e.target.closest(".ds-row");
+    if (!row) return;
+    setDate(row.dataset.date);
+  });
+  summaryBody.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const row = e.target.closest(".ds-row");
+    if (!row) return;
+    e.preventDefault();
+    setDate(row.dataset.date);
+  });
+}
+
 
 const BENCH_LABELS = { yt: "유튜브", ig: "인스타", th: "Threads", tt: "틱톡", rise: "급상승 주목", comm: "커뮤니티" };
 const BENCH_PAGE = 20;
@@ -1527,7 +1909,9 @@ if (benchMore) {
 }
 
 renderBench(false);
-
+buildSummary();
+buildDateChips();
+buildDividers();
 updateStats();
 </script>
 </body>
